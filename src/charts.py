@@ -22,6 +22,7 @@ def line_by_date(rows):
         group = sorted((r for r in rows if r["company"] == company), key=lambda r: r["date"])
         years = [int(r["date"][:4]) + (int(r["date"][5:7]) - 1) / 12 for r in group]
         ax.plot(years, [r["price"] / group[0]["price"] for r in group], label=company)
+    ax.set_xticks(range(2005, 2023, 2))
     ax.set_yscale("log")
     ax.legend()
     save(fig, ax, "by_date.png", "Рост цены акций с января 2005",
