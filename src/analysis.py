@@ -2,6 +2,7 @@
 from pathlib import Path
 
 from load_data import load_rows
+from numpy_part import run_numpy
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -102,6 +103,7 @@ def main():
     out = ROOT / "results" / "answers.txt"
     out.parent.mkdir(exist_ok=True)
     out.write_text(text + "\n", encoding="utf-8")
+    run_numpy(rows)
     return rows
 
 
