@@ -1,6 +1,7 @@
 """Главная программа: python src/analysis.py"""
 from pathlib import Path
 
+from charts import make_charts
 from load_data import load_rows
 from numpy_part import run_numpy
 
@@ -104,6 +105,7 @@ def main():
     out.parent.mkdir(exist_ok=True)
     out.write_text(text + "\n", encoding="utf-8")
     run_numpy(rows)
+    make_charts(rows)
     return rows
 
 

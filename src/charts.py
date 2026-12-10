@@ -26,3 +26,37 @@ def line_by_date(rows):
     ax.legend()
     save(fig, ax, "by_date.png", "Рост цены акций с января 2005",
          "Год", "Во сколько раз (лог. шкала)")
+
+
+def bar_by_company(rows):
+    groups = {}
+    for r in rows:
+        groups.setdefault(r["company"], []).append(r["change"])
+    items = sorted(((k, sum(v) / len(v)) for k, v in groups.items()), key=lambda i: -i[1])
+    fig, ax = plt.subplots()
+    ax.bar([i[0] for i in items], [i[1] for i in items])
+    ax.set_ylim(bottom=0)
+    save(fig, ax, "by_company.png", "Средний рост за месяц по компаниям",
+         "Компания", "Изменение, %")
+
+
+def histogram(rows):
+    fig, ax = plt.subplots()
+    ax.hist([r["change"] for r in rows], bins=40, edgecolor="white")
+    save(fig, ax, "histogram.png", "Распределение месячных изменений",
+         "Изменение за месяц, %", "Количество наблюдений")
+
+
+def scatter_market(rows):
+    fig, ax = plt.subplots()
+    ax.scatter([r["market_change"] for r in rows], [r["change"] for r in rows], s=10, alpha=0.4)
+    save(fig, ax, "scatter.png", "Акции и рынок: изменения за месяц",
+         "S&P 500, %", "Акция компании, %")
+
+
+def make_charts(rows):
+    CHARTS.mkdir(exist_ok=True)
+    line_by_date(rows)
+    bar_by_company(rows)
+    histogram(rows)
+    scatter_market(rows)
