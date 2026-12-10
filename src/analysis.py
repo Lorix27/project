@@ -1,4 +1,3 @@
-"""Главная программа: python src/analysis.py"""
 from pathlib import Path
 
 from charts import make_charts
@@ -9,7 +8,6 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def change_percent(current, previous):
-    """Изменение за месяц в процентах (в CSV такого столбца нет)."""
     return (current / previous - 1) * 100
 
 
@@ -25,7 +23,6 @@ def mean(values):
 
 
 def group_values(rows, key, field):
-    """Словарь: значение ключа -> список чисел из поля field."""
     groups = {}
     for row in rows:
         groups.setdefault(key(row), []).append(row[field])
@@ -45,12 +42,10 @@ def by_year(row):
 
 
 def best(result):
-    """Пара (название, значение) с самым большим значением."""
     return max(result.items(), key=lambda item: item[1])
 
 
 def growth_times(rows):
-    """Во сколько раз выросла цена: последняя / первая по каждой компании."""
     ordered = sorted(rows, key=lambda r: r["date"])
     prices = group_values(ordered, by_company, "price")
     return {name: p[-1] / p[0] for name, p in prices.items()}

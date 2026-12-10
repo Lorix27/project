@@ -1,4 +1,3 @@
-"""Блок NumPy: массивы строятся из строк CSV."""
 import numpy as np
 
 

@@ -1,4 +1,3 @@
-"""Четыре графика Matplotlib в папке charts/."""
 from pathlib import Path
 
 import matplotlib
